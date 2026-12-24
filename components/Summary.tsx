@@ -23,7 +23,7 @@ export default function Summary() {
       <h2>Experience</h2>
       <dl>
         {experience.map((e) => (
-          <div key={e.company}>
+          <div key={e.role}>
             <dt>{e.role}<span>{e.period}</span></dt>
             <dd>{e.company}, {e.place}. {e.detail}</dd>
           </div>

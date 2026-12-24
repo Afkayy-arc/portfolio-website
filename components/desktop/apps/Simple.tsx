@@ -23,7 +23,7 @@ export function Experience() {
   return (
     <div className="pad">
       <ol className="jobs">
-        {experience.map((e) => <li key={e.company}><h3>{e.role}, {e.company}</h3><p className="soft">{e.period}, {e.place}</p><p>{e.detail}</p></li>)}
+        {experience.map((e) => <li key={e.role}><h3>{e.role}, {e.company}</h3><p className="soft">{e.period}, {e.place}</p><p>{e.detail}</p></li>)}
       </ol>
     </div>
   );

@@ -40,7 +40,7 @@ export default function Terminal() {
     },
     ask: async (arg) => (arg ? (await ask([{ role: "user", content: arg }], () => {})).text : "Ask me something, e.g. ask are you available"),
     whoami: () => `${personalInfo.name}. ${personalInfo.summary}`,
-    work: () => experience.map((e) => `${e.period.padEnd(18)}${e.role}, ${e.company}`).join("\n"),
+    work: () => experience.map((e) => `${e.period.padEnd(22)}${e.role}, ${e.company}`).join("\n"),
     weather: () => reading ?? "No reading right now.",
     time: () => `It’s ${nextPhase()} now.`,
     summary: () => setSummary(true),

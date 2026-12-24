@@ -17,7 +17,7 @@ const topics: [RegExp, string, AppId][] = [
   [/availab|hire|freelance|full.?time|start work/, "Yes, I’m available for freelance and full-time work, and I reply within a working day.", "contact"],
   [/double.?book|\block|same seat/, "The first buyer locks the seat before paying, so anyone else is refused straight away. You can try it.", "tickly"],
   [/\bwhere\b|location|based|time.?zone|remote|country/, "I’m in Islamabad, Pakistan (UTC+5), and I work remotely.", "contact"],
-  [/experience|worked|\bjobs?\b|company|career/, "I’m a Software Developer at Twodotzero in Barcelona (remote). Before that I was an AI Engineer at DevMechanix, after two internships.", "experience"],
+  [/experience|worked|\bjobs?\b|company|career/, "I’m a Team Lead at Twodotzero in Barcelona (remote), where I started as a Full Stack Engineer. Before that I was an AI Engineer at DevMechanix, after two internships.", "experience"],
   [/phone|\bcalls?\b|voice|receptionist/, "That’s Talkvane. It answers calls, books appointments and hands over to a person.", "talkvane"],
   [/clinic|dent(al|ist)|no.?show|remind/, "I automated a dental clinic’s bookings and reminders: 200+ appointments a month and 40% fewer no-shows.", "clinic"],
   [/ticket|\bseats?\b|theat/, "I’ve built two ticketing systems, Tickly and Houdini Tickets. Try booking a seat.", "tickly"],
