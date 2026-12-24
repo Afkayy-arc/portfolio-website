@@ -7,8 +7,15 @@ import { clientIp } from "@/lib/request";
 export const runtime = "nodejs";
 export const maxDuration = 30;
 
-// Benchmarked 2026-09-01 on this key: 3.5-flash answers in ~2s with thinkingBudget 0; 3.7-flash/flash-latest took 30-40s+.
-const MODEL = process.env.GEMINI_MODEL ?? "gemini-3.5-flash";
+// Fastest first. Free quotas are per model per day, so each fallback also adds its own allowance.
+// Flash-Lite barely thinks by default; the others need telling, or they spend the reply on hidden reasoning.
+// Retired names are quietly redirected to other models, so check aistudio.google.com/docs/deprecations if this slows down.
+const chain: { model: string; thinkingLevel?: "minimal" }[] = [
+  { model: "gemini-3.5-flash-lite" },
+  { model: "gemini-3.1-flash-lite" },
+  { model: "gemini-3.6-flash", thinkingLevel: "minimal" },
+  { model: "gemini-3-flash-preview", thinkingLevel: "minimal" },
+];
 
 const bodySchema = z.object({
   messages: z
@@ -57,41 +64,33 @@ export async function POST(request: NextRequest) {
   const parsed = bodySchema.safeParse(await request.json().catch(() => null));
   if (!parsed.success) return NextResponse.json({ error: "Invalid request." }, { status: 400 });
 
-  // Free-tier quotas are per model per day (20 on gemini-3.5-flash as of Sep 2026), so on a quota 429 we walk
-  // a chain of models, each with its own bucket. 3.6 rejects thinkingBudget; 3.7 is slow, so it goes last.
-  const chain: { model: string; thinking?: object }[] = [
-    { model: MODEL, thinking: { thinkingBudget: 0 } },
-    { model: "gemini-3-flash-preview", thinking: { thinkingBudget: 0 } },
-    { model: "gemini-3.6-flash" },
-    { model: "gemini-3.7-flash", thinking: { thinkingBudget: 0 } },
-  ].filter((c, i, arr) => arr.findIndex((x) => x.model === c.model) === i);
-
-  const body = (thinking?: object) =>
+  const body = (thinkingLevel?: "minimal") =>
     JSON.stringify({
       systemInstruction: { parts: [{ text: systemPrompt }] },
       contents: parsed.data.messages.map((m) => ({ role: m.role === "user" ? "user" : "model", parts: [{ text: m.content }] })),
-      // thinkingBudget 0: flash models otherwise spend the output budget on hidden reasoning and return a few words.
-      generationConfig: { maxOutputTokens: 600, temperature: 0.4, ...(thinking ? { thinkingConfig: thinking } : {}) },
+      generationConfig: { maxOutputTokens: 600, temperature: 0.4, ...(thinkingLevel ? { thinkingConfig: { thinkingLevel } } : {}) },
     });
 
   let upstream: Response | null = null;
   let dailyLimit = false;
-  const deadline = Date.now() + 20_000; // shared by the whole chain, so a bad day fails fast
+  const started = Date.now();
+  const deadline = started + 20_000; // shared by the whole chain, so a bad day fails fast
   for (const c of chain) {
     const left = deadline - Date.now();
     if (left < 1000) break;
     const ctrl = new AbortController();
-    const timer = setTimeout(() => ctrl.abort(), Math.min(left, 10_000));
+    const timer = setTimeout(() => ctrl.abort(), Math.min(left, 4_000));
     try {
       // Deliberately not tied to request.signal: Next can abort it mid-stream and truncate the reply.
       const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${c.model}:streamGenerateContent?alt=sse`, {
         method: "POST",
         headers: { "Content-Type": "application/json", "x-goog-api-key": apiKey },
-        body: body(c.thinking),
+        body: body(c.thinkingLevel),
         signal: ctrl.signal,
       });
       if (res.ok && res.body) {
         upstream = res;
+        console.log(`Chat: ${c.model} started replying after ${Date.now() - started}ms`);
         break;
       }
       const text = await res.text().catch(() => "");

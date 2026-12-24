@@ -49,4 +49,4 @@ Without the keys the site still works: chat falls back to the instant answers, a
 | `GMAIL_USER`, `GMAIL_APP_PASSWORD`, `RECIPIENT_EMAIL` | Contact form delivery |
 | `RATE_LIMIT_MAX_REQUESTS`, `RATE_LIMIT_WINDOW_MS` | Contact form limit (default 3 an hour per IP, in memory) |
 | `NEXT_PUBLIC_SITE_URL` | Only needed for a custom domain. Otherwise Vercel's production domain is used |
-| `GEMINI_API_KEY`, `GEMINI_MODEL` | Chat assistant. Free keys allow 20 requests a day per model, so common questions are answered without it |
+| `GEMINI_API_KEY` | Chat assistant. The models are listed in `app/api/chat/route.ts`. Free keys have a small daily limit per model, so common questions are answered without it |
