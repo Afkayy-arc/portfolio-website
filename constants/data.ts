@@ -94,7 +94,7 @@ export const stack = [
 ];
 
 export const experience = [
-  { role: "Software Developer", company: "Twodotzero Innovation Agency", place: "Barcelona (remote)", period: "Nov 2025 to now", detail: "Backend admin systems and Firestore data layers for client platforms, and event ticketing for venues of 1,000+ seats." },
+  { role: "Software Developer", company: "Twodotzero Innovation Agency", place: "Barcelona (remote)", period: "Nov 2025 to now", detail: "Backend admin systems and Firestore data layers for client platforms." },
   { role: "AI Engineer", company: "DevMechanix", place: "Islamabad", period: "Feb to Oct 2025", detail: "n8n automations that cut manual operations by 35%, document search, and the dental clinic system." },
   { role: "Full-stack Engineer Intern", company: "IT Solera", place: "Remote", period: "Jul to Sep 2023", detail: "An ML video platform on a MERN backend, with API latency cut by 45%." },
   { role: "Backend Database Developer Intern", company: "ROBX.AI", place: "Remote", period: "Apr to Sep 2022", detail: "Schema and index work that made data access 35% faster for 500+ users." },
