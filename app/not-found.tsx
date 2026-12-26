@@ -5,7 +5,7 @@ export default function NotFound() {
     <main className="page">
       <h1>This page doesn’t exist.</h1>
       <p>The link may be old, or the address was typed by hand.</p>
-      <Link href="/">Go to the desktop</Link>
+      <Link href="/">Go to the homepage</Link>
     </main>
   );
 }
