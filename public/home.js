@@ -212,7 +212,7 @@ const RAG = [
   $("#years").innerHTML = [2022, 2023, 2024, 2025, 2026, 2027].map((y) => `<span style="left:${pos(y)}">${y}</span>`).join("");
   const rows = [["B.S. Computer Science", "FAST NUCES, Islamabad", 2021.67, 2025.42, "4 yrs"], ["Backend database intern", "ROBX.AI", 2022.25, 2022.75, "6 mo"],
     ["Full-stack intern", "IT Solera", 2023.5, 2023.75, "3 mo"], ["AI Engineer", "DevMechanix", 2025.08, 2025.83, "9 mo"],
-    ["Software Developer, now Team Lead", "Twodotzero, Barcelona (remote)", 2025.83, NOW, "now"]];
+    ["Software Developer, now Team Lead", "Twodotzero, Barcelona (remote)", 2025.67, NOW, "now"]];
   const tl = $("#tl");
   tl.insertAdjacentHTML("beforeend", rows.map(([t, s, a, b, len]) => `<div class="row"><div><b>${t}</b><small>${s}</small></div>
     <div class="track"><i class="${len === "now" ? "now" : ""}" style="left:${pos(a)}; width:calc(${pos(b)} - ${pos(a)})"></i></div><div class="len">${len}</div></div>`).join(""));
