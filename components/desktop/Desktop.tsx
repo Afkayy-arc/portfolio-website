@@ -34,13 +34,13 @@ function Screen() {
   // With the last window gone, focus goes back to the desktop.
   useEffect(() => { if (focusRequest.n && !focusRequest.id) icons.current?.querySelector("button")?.focus({ preventScroll: true }); }, [focusRequest]);
 
-  const shown = bookings.tickly ? [...appIds, "ticket" as const] : appIds;
+  
   return (
     <>
       <Wallpaper phase={phase} sky={sky} place={place} />
       <main inert={summary}>
         <ul id="icons" ref={icons} aria-label="Apps">
-          {shown.map((id) => <li key={id}><button type="button" className="ic" data-app={id} onClick={() => open(id)}><AppIcon id={id} />{appLabels[id]}</button></li>)}
+          {appIds.map((id) => <li key={id}><button type="button" className="ic" data-app={id} onClick={() => open(id)}><AppIcon id={id} />{appLabels[id]}</button></li>)}
         </ul>
         {zone && <div id="snap" style={zone === "max" ? { inset: "6px 6px 56px" } : { top: 6, bottom: 56, width: "calc(50% - 9px)", [zone === "l" ? "left" : "right"]: 6 }} />}
         {wins.map((w) => <Window key={w.id} win={w} preview={setZone} />)}

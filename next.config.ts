@@ -2,6 +2,11 @@ import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
   poweredByHeader: false,
+  // The TicketRush demo is built and hosted by its own repo, and served here under this domain.
+  rewrites: async () => [
+    { source: "/ticketrush", destination: "https://afkayy-arc.github.io/ticketrush/" },
+    { source: "/ticketrush/:path*", destination: "https://afkayy-arc.github.io/ticketrush/:path*" },
+  ],
   headers: async () => [
     {
       source: "/:path*",

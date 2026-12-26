@@ -3,16 +3,15 @@ import type { AppId } from "@/constants/data";
 import Calendar from "./Calendar";
 import Clinic from "./Clinic";
 import Contact from "./Contact";
-import { About, Cv, Experience, TapReview, Ticket } from "./Simple";
+import { About, Cv, Experience, TapReview, TicketRush } from "./Simple";
 import Projects from "./Projects";
 import Talkvane from "./Talkvane";
 import Terminal from "./Terminal";
-import Tickly from "./Tickly";
 
 export const apps: Record<AppId, { title: string; App: ComponentType }> = {
   about: { title: "About me", App: About },
   talkvane: { title: "Talkvane, an AI receptionist", App: Talkvane },
-  tickly: { title: "Tickly, seat booking", App: Tickly },
+  ticketrush: { title: "TicketRush, live demo", App: TicketRush },
   tapreview: { title: "TapReview", App: TapReview },
   clinic: { title: "Dental clinic automation", App: Clinic },
   projects: { title: "Projects", App: Projects },
@@ -21,5 +20,4 @@ export const apps: Record<AppId, { title: string; App: ComponentType }> = {
   experience: { title: "Experience", App: Experience },
   cv: { title: "CV", App: Cv },
   contact: { title: "New message", App: Contact },
-  ticket: { title: "Your ticket", App: Ticket },
 };

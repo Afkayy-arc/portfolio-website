@@ -8,7 +8,7 @@ import { useDesktop } from "../store";
 
 const prompt = "guest@abdullah:~$";
 const help = `apps            list the apps
-open <app>      open one, e.g. open tickly
+open <app>      open one, e.g. open ticketrush
 ask <question>  e.g. ask have you used stripe
 whoami          who you’re visiting
 work            where I’ve worked

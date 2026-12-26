@@ -8,7 +8,7 @@ import { appSizes } from "./sizes";
 
 export type Snap = "l" | "r" | "max";
 export type Win = { id: AppId; x: number; y: number; w: number; h: number; z: number; min?: boolean; snap?: Snap };
-export type Booking = { day: number; time: string; title: string; seats?: string[] };
+export type Booking = { day: number; time: string; title: string };
 export type Toast = { key: number; icon: AppId; title: string; body: string; call?: boolean; actions: { label: string; open: AppId }[] };
 
 export const isPhone = () => window.innerWidth <= 700;
@@ -70,12 +70,11 @@ function useDesktopStore() {
   // Every demo books through here, which is what makes the apps feel connected.
   const book = useCallback((from: AppId, b: Booking) => {
     setBookings((all) => ({ ...all, [from]: b }));
-    const ticket = from === "tickly";
     notify({
-      icon: ticket ? "ticket" : "calendar",
-      title: ticket ? "Your ticket is on the desktop" : "Added to your calendar",
+      icon: "calendar",
+      title: "Added to your calendar",
       body: `${b.title}. ${dayName(b.day)}, ${b.time}`,
-      actions: ticket ? [{ label: "Show ticket", open: "ticket" }, { label: "Calendar", open: "calendar" }] : [{ label: "Open calendar", open: "calendar" }],
+      actions: [{ label: "Open calendar", open: "calendar" }],
     });
   }, [notify]);
 

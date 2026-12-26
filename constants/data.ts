@@ -1,8 +1,8 @@
 // Single source of truth: the desktop, the summary page and the chat assistant all read from here.
 
 export type AppId =
-  | "about" | "talkvane" | "tickly" | "tapreview" | "clinic" | "projects"
-  | "calendar" | "terminal" | "experience" | "cv" | "contact" | "ticket";
+  | "about" | "talkvane" | "ticketrush" | "tapreview" | "clinic" | "projects"
+  | "calendar" | "terminal" | "experience" | "cv" | "contact";
 
 export const personalInfo = {
   name: "Muhammad Abdullah",
@@ -52,9 +52,10 @@ export const projects: Project[] = [
     tags: ["Next.js", "Python", "Pipecat", "Twilio", "Deepgram", "Groq", "Supabase", "Stripe"],
   },
   {
-    title: "Tickly", kind: "Event ticketing", app: "tickly", featured: true,
-    summary: "Event ticketing with a drag-and-drop seat designer that stays smooth past 1,000 seats. Double-bookings dropped to zero.",
-    tags: ["React", "PHP", "Fabric.js", "MySQL", "Stripe"],
+    title: "TicketRush", kind: "Distributed ticketing system", app: "ticketrush", featured: true, image: "/projects/ticketrush.webp",
+    liveUrl: "https://abdullahbuilds.vercel.app/ticketrush", repoUrl: "https://github.com/Afkayy-arc/ticketrush",
+    summary: "A flash-sale ticket store that never sells a seat twice and keeps taking orders while payments are down. It answered 1,052,028 requests in about 64 seconds with no failures in a local load test. Try it: buy a ticket, send 1,000 buyers, then switch off a server.",
+    tags: ["TypeScript", "Node.js", "PostgreSQL", "Redis", "RabbitMQ", "nginx", "Docker", "Prometheus"],
   },
   {
     title: "TapReview", kind: "QR code to Google review", app: "tapreview", featured: true, image: "/projects/tapreview.webp",
@@ -68,7 +69,7 @@ export const projects: Project[] = [
     tags: ["n8n", "WhatsApp", "Stripe", "Google Calendar"],
   },
   {
-    title: "Houdini Tickets", kind: "Theatre ticketing", icon: "tickly", image: "/projects/houdini.webp", liveUrl: "https://houdinitickets.com",
+    title: "Houdini Tickets", kind: "Theatre ticketing", icon: "ticketrush", image: "/projects/houdini.webp", liveUrl: "https://houdinitickets.com",
     summary: "A seat-map storefront with live availability and Stripe checkout.",
     tags: ["React", "Canvas API", "Stripe"],
   },
@@ -122,11 +123,11 @@ export const built: Partial<Record<AppId, Built>> = {
     hard: "Many businesses share one system, so each one’s data is walled off in the database itself. Outgoing calls pass fraud checks, and each owner’s AI keys sit in an encrypted vault.",
     result: "A working product with sign-up, usage billing through Stripe, and a hand-off to a real person.",
   },
-  tickly: {
-    problem: "Two people pay for the same seat at the same second.",
-    steps: [["Seat designer", "Fabric.js canvas"], ["Seat picked", "React"], ["Seat locked", "PHP API"], ["Payment", "Stripe"], ["Seat sold", "MySQL"]],
-    hard: "The lock has to come before payment. The first buyer holds the seat, and everyone else is refused straight away instead of after they’ve paid.",
-    result: "Double-bookings dropped to zero, and the canvas stays smooth past 1,000 seats.",
+  ticketrush: {
+    problem: "Thousands of people want the same few hundred seats at the same second.",
+    steps: [["Buy", "nginx, three servers"], ["Order saved", "Sharded Postgres"], ["Queued", "RabbitMQ"], ["Charged", "Retries, circuit breaker"], ["Paid", "Or seats released"]],
+    hard: "Things fail halfway: a server dies, or a card is charged and the reply is lost. Every order and charge carries a key, so trying again never buys or charges twice.",
+    result: "1,052,028 requests with no failures in a local load test, and 40,000 seats sold exactly once.",
   },
   tapreview: {
     problem: "Happy customers rarely get round to leaving a review.",
@@ -143,8 +144,8 @@ export const built: Partial<Record<AppId, Built>> = {
 };
 
 export const appLabels: Record<AppId, string> = {
-  about: "About me", talkvane: "Talkvane", tickly: "Tickly", tapreview: "TapReview", clinic: "Dental clinic", projects: "Projects",
-  calendar: "Calendar", terminal: "Terminal", experience: "Experience", cv: "CV", contact: "Contact", ticket: "Your ticket",
+  about: "About me", talkvane: "Talkvane", ticketrush: "TicketRush", tapreview: "TapReview", clinic: "Dental clinic", projects: "Projects",
+  calendar: "Calendar", terminal: "Terminal", experience: "Experience", cv: "CV", contact: "Contact",
 };
-// Everything with a permanent icon. The ticket only appears once a seat is booked.
-export const appIds: AppId[] = (Object.keys(appLabels) as AppId[]).filter((id) => id !== "ticket");
+// Everything with an icon on the desktop.
+export const appIds = Object.keys(appLabels) as AppId[];

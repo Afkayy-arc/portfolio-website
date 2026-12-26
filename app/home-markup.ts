@@ -26,7 +26,7 @@ export const markup = `
       <div class="step" data-k="rag"><div class="k">Docs search</div><h2>9,492 sections, one right answer.</h2><p>A RAG search engine over the Postgres and Supabase docs. Related sections cluster together, and the question lands in the right one.</p></div>
       <div class="step" data-k="gpt"><div class="k">GPT from scratch</div><h2>A model that learned to write.</h2><p>My own tokenizer and transformer, trained on a laptop. Loss fell from 8.35 to 1.69 in 43 minutes.</p></div>
       <div class="step" data-k="voice"><div class="k">Talkvane</div><h2>A phone call, answered.</h2><p>An AI receptionist hears the caller, answers from the owner's documents and books the slot.</p></div>
-      <div class="step" data-k="seats"><div class="k">Tickly</div><h2>Every seat sold once.</h2><p>A seat map where the first buyer locks the seat, so nobody pays for the same one twice.</p></div>
+      <div class="step" data-k="seats"><div class="k">TicketRush</div><h2>Every seat sold once.</h2><p>A ticket store built for the rush. It answered over a million requests in a local load test, and no seat was sold twice.</p></div>
     </div>
     <canvas id="morph" aria-hidden="true"></canvas>
   </div>
@@ -72,11 +72,12 @@ export const markup = `
   </article>
 
   <article class="card" style="--i:4; --bg:#ff7a2f; --fg:#2a0f00">
-    <div><div class="tag"><span>Event ticketing</span><span>5 of 5</span></div><h3>Tickly</h3>
-      <p>A drag-and-drop seat designer for venues of 1,000+ seats. The first buyer to pick a seat locks it.</p>
-      <div class="fig">0<small>double bookings</small></div>
-      <div class="chips"><span>React</span><span>PHP</span><span>Fabric.js</span><span>MySQL</span></div></div>
-    <div class="demo" id="d-seats"><div class="stageLine">Stage</div><div class="seats"></div><p class="seatMsg">Pick a seat. Orange seats are held by buyers paying right now.</p></div>
+    <div><div class="tag"><span>Distributed ticketing system</span><span>5 of 5</span></div><h3>TicketRush</h3>
+      <p>Sells tickets when everyone wants them at once. It never sells a seat twice, never charges twice, and keeps taking orders while payments are down.</p>
+      <div class="fig">1,052,028<small>requests in about 64 seconds with none failed, in a local load test</small></div>
+      <div class="chips"><span>TypeScript</span><span>PostgreSQL</span><span>Redis</span><span>RabbitMQ</span><span>Docker</span></div>
+      <div class="links"><a href="/ticketrush">Live demo</a><a href="https://github.com/Afkayy-arc/ticketrush">Source code</a></div></div>
+    <div class="demo" id="d-seats"><button class="btn" data-go>Send 200 buyers</button><div class="stageLine">Stage</div><div class="seats" aria-hidden="true"></div><p class="seatMsg" role="status">70 seats, and 200 people who want them.</p><p class="note">A small replay. In the live demo you can buy tickets yourself and switch off servers and payments.</p></div>
   </article>
 </section>
 

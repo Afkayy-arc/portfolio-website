@@ -70,12 +70,6 @@ a{color:var(--acc)}
 .cal b{font-weight:400;padding:6px 0}
 .cal i{font-style:normal;border-radius:4px;padding:6px 9px;background:var(--card)}
 .cal .new{background:#17795e;color:#fff;animation:pop .3s}
-.seats{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:5px;margin:16px 0}
-.s{aspect-ratio:1;border-radius:5px 5px 9px 9px;background:var(--line);padding:0;font-size:12px}
-.s:hover:enabled{box-shadow:inset 0 0 0 2px var(--acc)}
-.s[data-s=mine]{background:var(--acc);color:var(--accfg)}
-.s[data-s=held]{background:#ffc531;color:#1a1d24}
-.s[data-s=sold]{background:none;box-shadow:inset 0 0 0 1px var(--line);color:var(--soft);cursor:default}
 .log{list-style:none;padding:0;margin:14px 0 0;min-height:7.5em}
 iframe{border:0;width:100%;height:100%;display:block;background:#17130e}
 .files{list-style:none;margin:0;padding:8px}
@@ -129,11 +123,6 @@ form .b{justify-self:start}
 .days{list-style:none;margin:16px 0 0;padding:0}
 .days li{display:grid;grid-template-columns:172px 1fr;gap:12px;padding:9px 0;border-top:1px solid var(--line)}
 .days div div{background:#17795e;color:#fff;border-radius:5px;padding:6px 10px;margin-bottom:4px}
-.ticket{margin:24px;border-radius:12px;background:#1c3fd7;color:#fff;display:grid;grid-template-columns:1fr 92px}
-.ticket>div{padding:22px}
-.ticket h1{font-size:27px;line-height:1.1;margin-bottom:12px}
-.ticket .code{border-left:3px dashed rgb(255 255 255/.55);padding:18px;display:flex;gap:0;flex-direction:column}
-.code i{background:#fff;display:block}
 #ctx{position:fixed;z-index:9500;background:var(--win);border:1px solid rgb(0 0 0/.2);border-radius:8px;box-shadow:0 12px 34px rgb(0 0 0/.34);padding:5px;min-width:236px}
 #ctx[hidden],#snap[hidden],#sum[hidden]{display:none}
 #ctx button{display:flex;justify-content:space-between;gap:20px;width:100%;padding:7px 12px;border-radius:5px;text-align:left}

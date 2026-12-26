@@ -46,20 +46,6 @@ export function TapReview() {
   return <iframe title="TapReview, live demo" loading="lazy" src="https://afkayy-arc.github.io/tapreview/" />;
 }
 
-export function Ticket() {
-  const booking = useDesktop().bookings.tickly;
-  if (!booking?.seats) return null;
-  const code = booking.seats.join("");
-  return (
-    <div className="ticket">
-      <div>
-        <h1>An Evening of Made-up Theatre</h1>
-        <p>{dayName(booking.day)}, {booking.time}</p>
-        <p>Seats {booking.seats.join(", ")}</p>
-      </div>
-      <div className="code" aria-hidden="true">
-        {Array.from({ length: 26 }, (_, i) => <i key={i} style={{ height: 2 + ((code.charCodeAt(i % code.length) * (i + 3)) % 6), marginBottom: 1 + (i % 3) }} />)}
-      </div>
-    </div>
-  );
+export function TicketRush() {
+  return <iframe title="TicketRush, live demo" loading="lazy" src="/ticketrush" />;
 }

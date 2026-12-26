@@ -198,13 +198,13 @@ const RAG = [
     if (i >= 0) show(i); else $(".hits", d).innerHTML = `<li><p>This page only has the three saved questions above. The full engine runs locally; the code is on GitHub.</p></li>`; };
   show(0); })();
 
-(() => { const d = $("#d-seats"), grid = $(".seats", d), n = 70, sold = new Set([3, 4, 17, 18, 30, 44, 45, 58]); let held = new Set([9, 23, 37]), mine = null;
-  grid.innerHTML = Array.from({ length: n }, (_, i) => `<button class="seat" data-i="${i}" aria-label="Seat ${String.fromCharCode(65 + Math.floor(i / 14))}${i % 14 + 1}"></button>`).join("");
-  const paint = () => grid.querySelectorAll(".seat").forEach((s) => { const i = +s.dataset.i; s.className = "seat" + (sold.has(i) ? " sold" : i === mine ? " mine" : held.has(i) ? " held" : ""); });
-  grid.onclick = (e) => { const s = e.target.closest(".seat"); if (!s) return; const i = +s.dataset.i, l = s.getAttribute("aria-label");
-    $(".seatMsg", d).textContent = sold.has(i) ? `${l} is sold.` : held.has(i) ? `${l} is locked by a buyer paying now. Pick another.` : (mine = i, `${l} is locked for you while you pay. Anyone else is turned away.`); paint(); };
-  paint(); if (!reduce) setInterval(() => { const free = [...Array(n).keys()].filter((i) => !sold.has(i) && i !== mine && !held.has(i));
-    held = new Set([...held].slice(1)); held.add(free[Math.floor(Math.random() * free.length)]); paint(); }, 2500); })();
+(() => { const d = $("#d-seats"), grid = $(".seats", d), go = $("[data-go]", d), msg = $(".seatMsg", d), n = 70, buyers = 200;
+  grid.innerHTML = '<i class="seat"></i>'.repeat(n); const seats = [...grid.children];
+  go.onclick = async () => { go.disabled = true; seats.forEach((s) => (s.className = "seat"));
+    const order = seats.map((s) => [Math.random(), s]).sort((a, b) => a[0] - b[0]).map((x) => x[1]), wait = (ms) => new Promise((r) => setTimeout(r, reduce ? 0 : ms));
+    for (let i = 0; i < buyers; i++) { const s = order[i]; if (s) { s.className = "seat held"; setTimeout(() => (s.className = "seat sold"), reduce ? 0 : 900); }
+      msg.textContent = s ? `${i + 1} buyers in, ${n - i - 1} seats left.` : `${i + 1} buyers in, ${i + 1 - n} turned away.`; if (s || i % 4 === 0) await wait(22); }
+    await wait(700); msg.textContent = `${n} seats sold, ${buyers - n} buyers turned away, no seat sold twice.`; go.disabled = false; go.textContent = "Send them again"; }; })();
 
 /* ---------- timeline: bars grow as it scrolls into view ---------- */
 (() => {
@@ -245,11 +245,11 @@ const BUILT = {
       ["Safe by default", "Outgoing calls pass fraud checks, and each owner's AI keys sit in an encrypted vault."],
       ["Answers from real documents", "The receptionist answers from what the owner uploads, not from guesses."],
       ["A real product", "Sign-up, usage billing through Stripe and a hand-off to a person."]] },
-  seats: { nodes: [["Seat designer", "Fabric.js canvas"], ["Seat picked", "React"], ["Seat locked", "PHP API"], ["Payment", "Stripe"], ["Seat sold", "MySQL"]],
-    points: [["Lock before payment", "The first buyer holds the seat. Everyone else is refused straight away, not after paying."],
-      ["One seat, one ticket", "The booking API locks the seat, so two buyers can never pay for the same one."],
-      ["Smooth past 1,000 seats", "The designer draws the venue on a canvas, so big maps stay responsive."],
-      ["Built for venues", "Drag-and-drop layout, payments and an admin dashboard in one platform."]] },
+  seats: { nodes: [["Load balancer", "nginx, three stateless servers"], ["Order saved", "one transaction on one Postgres shard"], ["Queue", "RabbitMQ, fed by an outbox"], ["Worker charges", "timeout, retries, circuit breaker"], ["Ticket paid", "or the seats go back on sale"]],
+    points: [["A repeated request buys once", "Every order carries a key, so a double-click or a retry returns the first order."],
+      ["Payments can fail", "Orders wait in the queue and are paid when the provider is back."],
+      ["Split by event", "An event's seats and orders share one database, so a sale is a single transaction."],
+      ["Broken on purpose", "Tests kill servers, Redis and payments mid-sale, then recount every seat and charge."]] },
 };
 function flow(nodes) {
   const W = 360, bh = 58, gap = 30, H = nodes.length * (bh + gap) - gap;
@@ -281,11 +281,11 @@ if (reduce) document.querySelectorAll(".flip").forEach((f) => (f.style.transitio
 /* ---------- search: projects, skills, sections and links ---------- */
 const goTo = (sel) => () => document.querySelector(sel).scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "start" });
 const openUrl = (u) => () => window.open(u, "_blank", "noopener");
-const PROJ = { db: "pg-doctor", rag: "Docs search", gpt: "GPT from scratch", voice: "Talkvane", seats: "Tickly" };
-const SK = [["Python", ["db", "rag", "gpt", "voice"]], ["PostgreSQL", ["db", "rag"]], ["Supabase", ["db", "voice"]], ["pgvector", ["rag"]], ["MCP servers", ["db"]],
+const PROJ = { db: "pg-doctor", rag: "Docs search", gpt: "GPT from scratch", voice: "Talkvane", seats: "TicketRush" };
+const SK = [["Python", ["db", "rag", "gpt", "voice"]], ["PostgreSQL", ["db", "rag", "seats"]], ["Supabase", ["db", "voice"]], ["pgvector", ["rag"]], ["MCP servers", ["db"]],
   ["AI agents", ["db"]], ["RAG", ["rag"]], ["LLM evaluation", ["db", "rag"]], ["Ollama", ["db", "rag"]], ["PyTorch", ["gpt"]], ["Transformers", ["gpt"]], ["JavaScript", ["gpt"]],
-  ["Next.js", ["voice"]], ["Twilio", ["voice"]], ["Pipecat", ["voice"]], ["Deepgram", ["voice"]], ["Groq", ["voice"]], ["Stripe", ["voice", "seats"]],
-  ["React", ["seats"]], ["PHP", ["seats"]], ["MySQL", ["seats"]], ["Fabric.js", ["seats"]], ["Docker", ["db"]]];
+  ["Next.js", ["voice"]], ["Twilio", ["voice"]], ["Pipecat", ["voice"]], ["Deepgram", ["voice"]], ["Groq", ["voice"]], ["Stripe", ["voice"]],
+  ["TypeScript", ["seats"]], ["Redis", ["seats"]], ["RabbitMQ", ["seats"]], ["System design", ["seats"]], ["Load testing", ["seats"]], ["Docker", ["db", "seats"]]];
 const ITEMS = [
   ...[["Download my CV", "PDF", openUrl("/CV/Full_Stack_CV.pdf")], ["Email me", "m.abdullah.work.1385@gmail.com", () => (location.href = "mailto:m.abdullah.work.1385@gmail.com")],
      ["GitHub", "Afkayy-arc", openUrl("https://github.com/Afkayy-arc")], ["LinkedIn", "afkayyy", openUrl("https://linkedin.com/in/afkayyy")]].map(([t, s, run]) => ({ g: "Links", t, s, run })),
@@ -311,7 +311,7 @@ const ITEMS = [
   const run = (i) => { const it = shown[i]; if (!it) return; if (it.keep) return it.run(); dlg.close(); it.run(); };
   /* questions go to the same assistant as the desktop chat, and the answer streams in */
   const ans = $("#palAns"), history = [];
-  const JUMP = { tickly: "#c-seats", talkvane: "#c-voice", projects: "#work", experience: "#tl", about: "#story" };
+  const JUMP = { ticketrush: "#c-seats", talkvane: "#c-voice", projects: "#work", experience: "#tl", about: "#story" };
   async function ask(question) {
     history.push({ role: "user", content: question.slice(0, 1000) });
     q.value = ""; q.placeholder = "Ask a follow-up, or search"; render();
