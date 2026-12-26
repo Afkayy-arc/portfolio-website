@@ -3,7 +3,7 @@ export const markup = `
 <nav class="nav" id="nav">
   <span class="me">Muhammad Abdullah</span>
   <button class="find" id="find" aria-label="Search the site">Search <kbd>⌘K</kbd></button>
-  <a href="#work">Work</a><a href="#path">Path</a>
+  <a href="#work">Work</a><a href="#path">Path</a><a class="cv" href="/CV/Full_Stack_CV.pdf" target="_blank" rel="noopener">CV</a>
   <a class="cta" href="mailto:m.abdullah.work.1385@gmail.com">Email me</a>
 </nav>
 
@@ -33,7 +33,7 @@ export const markup = `
 </section>
 
 <section class="work" id="work">
-  <h2 class="sec">Try them. They all run.</h2>
+  <h2 class="sec">See how they work.</h2>
 
   <article class="card" style="--i:0; --bg:#0f6b5f; --fg:#fff">
     <div><div class="tag"><span>AI agent, MCP server</span><span>1 of 5</span></div><h3>pg-doctor</h3>

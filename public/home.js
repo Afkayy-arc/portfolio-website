@@ -101,21 +101,96 @@ go("d-gpt", async (o) => { o.innerHTML = '<span class="pr">Once upon a time,</sp
 go("d-voice", async (c) => { c.innerHTML = "";
   for (const [k, t] of [["c", "Hi, do you have anything for a cleaning on Thursday?"], ["a", "Yes, Thursday has 11:30 or 4:15. Which works better?"], ["c", "4:15, please. It's for Sara."],
     ["a", "Booked for Thursday at 4:15. I've texted you the details."], ["s", "Added to the calendar, confirmation sent by text"]]) {
-    const b = document.createElement("div"); b.className = "bubble " + k; b.textContent = t; c.appendChild(b); await sleep(800); } });
+    const b = document.createElement("div"); b.className = "bubble k-" + k; b.textContent = t; c.appendChild(b); await sleep(800); } });
+
+const seen = new IntersectionObserver((es) => es.forEach((e) => { if (!e.isIntersecting) return; seen.unobserve(e.target); const b = $("[data-go]", e.target); if (!b.disabled) b.click(); }), { threshold: .35 });
+["d-db", "d-gpt", "d-voice"].forEach((id) => seen.observe(document.getElementById(id)));
 
 /* real results saved from the docs index (keyword stage) */
-const RAG = [{ q: "My policy is slow because auth.uid() runs for every row", hits: [
-    ["Row Level Security › Secure a table with RLS", "Call functions with select", "Supabase", "https://supabase.com/docs/guides/database/postgres/row-level-security#call-functions-with-select", "You can use select statement to improve policies that use functions, for example wrapping auth.uid() so it runs once."],
-    ["Row Level Security performance", "Avoid joins in policy expressions", "Supabase", "https://supabase.com/docs/guides/database/postgres/row-level-security-performance#avoid-joins-in-policy-expressions", "You can often rewrite a policy to avoid a join between the source and the target table."]] },
-  { q: "How do I write a safe security definer function?", hits: [
-    ["CREATE FUNCTION", "Writing SECURITY DEFINER Functions Safely", "Postgres", "https://www.postgresql.org/docs/17/sql-createfunction.html#SQL-CREATEFUNCTION-SECURITY", "Because a SECURITY DEFINER function is executed with the privileges of the user that owns it, set a safe search_path."],
-    ["Database functions › Secure a database function", "Security definer vs invoker", "Supabase", "https://supabase.com/docs/guides/database/functions#security-definer-vs-invoker", "Postgres runs a function either as the user calling it (invoker) or as its creator (definer)."]] },
-  { q: "Should I index foreign key columns?", hits: [
-    ["Data Definition › Constraints", "Foreign Keys", "Postgres", "https://www.postgresql.org/docs/17/ddl-constraints.html#DDL-CONSTRAINTS-FK", "The referenced columns always have an index; the referencing columns don't get one automatically."]] }];
+const RAG = [
+ {
+  "q": "My policy is slow because auth.uid() runs for every row",
+  "hits": [
+   [
+    "Row Level Security › Secure a table with RLS › Write a policy for each operation",
+    "UPDATE policies",
+    "Supabase",
+    "https://supabase.com/docs/guides/database/postgres/row-level-security#update-policies",
+    "You can specify update policies by combining the using and with check expressions. The using clause decides which existing rows can be updated. The with check clause decides what the resulting row is allowed to l…"
+   ],
+   [
+    "Row Level Security performance",
+    "Avoid joins in policy expressions",
+    "Supabase",
+    "https://supabase.com/docs/guides/database/postgres/row-level-security-performance#avoid-joins-in-policy-expressions",
+    "You can often rewrite a policy to avoid a join between the source and the target table. Fetch the relevant data from the target table into an array or set instead, then use an in or any operation in your filter. This…"
+   ],
+   [
+    "Row Level Security › Secure a table with RLS",
+    "Call functions with select",
+    "Supabase",
+    "https://supabase.com/docs/guides/database/postgres/row-level-security#call-functions-with-select",
+    "You can use select statement to improve policies that use functions. For example, instead of this: sql create policy \"rls_test_select\" on test_table to authenticated using ( auth.uid() = user_id );  You can do:…"
+   ]
+  ]
+ },
+ {
+  "q": "How do I write a safe security definer function?",
+  "hits": [
+   [
+    "CREATE FUNCTION",
+    "Writing SECURITY DEFINER Functions Safely",
+    "Postgres",
+    "https://www.postgresql.org/docs/17/sql-createfunction.html#SQL-CREATEFUNCTION-SECURITY",
+    "search_path configuration parameter use in securing functions createrole_self_grant configuration parameter use in securing functions Because a SECURITY DEFINER function is executed with the privileges of the user that o…"
+   ],
+   [
+    "Row Level Security › RLS reference",
+    "Use security definer functions",
+    "Supabase",
+    "https://supabase.com/docs/guides/database/postgres/row-level-security#use-security-definer-functions",
+    "A \"security definer\" function runs using the same role that _created_ the function. This means that if you create a role with a superuser (like postgres), then that function will have bypassrls privileges. For exampl…"
+   ],
+   [
+    "Database functions › Secure a database function",
+    "Security definer vs invoker",
+    "Supabase",
+    "https://supabase.com/docs/guides/database/functions#security-definer-vs-invoker",
+    "Postgres runs a function either as the user _calling_ it (invoker) or as its _creator_ (definer). For example: sql create or replace function hello_world() returns text language plpgsql security definer set search…"
+   ]
+  ]
+ },
+ {
+  "q": "Should I index foreign key columns?",
+  "hits": [
+   [
+    "Data Definition › Constraints",
+    "Foreign Keys",
+    "Postgres",
+    "https://www.postgresql.org/docs/17/ddl-constraints.html#DDL-CONSTRAINTS-FK",
+    "A foreign key must reference columns that either are a primary key or form a unique constraint, or are columns from a non-partial unique index. This means that the referenced columns always have an index to allow effici…"
+   ],
+   [
+    "spi — Server Programming Interface features/examples",
+    "refint — Functions for Implementing Referential Integrity",
+    "Postgres",
+    "https://www.postgresql.org/docs/17/contrib-spi.html#CONTRIB-SPI-REFINT",
+    "CREATE TRIGGER mytrigger BEFORE INSERT OR UPDATE ON referencing_table FOR EACH ROW EXECUTE PROCEDURE check_primary_key ( 'column A', 'column B', -- referencing table columns 'myschema.\"referenced table\"', -- referenced t…"
+   ],
+   [
+    "CREATE TABLE",
+    "Parameters",
+    "Postgres",
+    "https://www.postgresql.org/docs/17/sql-createtable.html",
+    "Produce an error indicating that the deletion or update would create a foreign key constraint violation. If the constraint is deferred, this error will be produced at constraint check time if there still exist any refer…"
+   ]
+  ]
+ }
+];
 (() => { const d = $("#d-rag");
   d.innerHTML = `<form class="search"><input aria-label="Question" placeholder="Ask about Postgres or Supabase"><button class="btn">Search</button></form>
     <div class="asks">${RAG.map((r, i) => `<button type="button" data-i="${i}">${esc(r.q)}</button>`).join("")}</div><ol class="hits"></ol>
-    <p class="note">Real results saved from the 9,492-section index. The full engine runs on a local model, so this page shows saved questions. Ask anything else in Search.</p>`;
+    <p class="note">Saved results from keyword search over the 9,492 sections, unedited. The 12 of 20 score is for vector search with LLM reranking, which runs on a local model and isn't live here.</p>`;
   const show = (i) => { $("input", d).value = RAG[i].q; d.querySelectorAll(".asks button").forEach((b) => b.setAttribute("aria-pressed", +b.dataset.i === i));
     $(".hits", d).innerHTML = RAG[i].hits.map(([crumb, t, src, url, body]) => `<li><small>${esc(crumb)}</small><a href="${url}">${esc(t)}</a><span class="src">${src}</span><p>${esc(body)}</p></li>`).join(""); };
   $(".asks", d).onclick = (e) => { const b = e.target.closest("button"); if (b) show(+b.dataset.i); };
@@ -194,7 +269,8 @@ document.querySelectorAll(".card").forEach((card, i) => {
   back.innerHTML = `<div>${flow(b.nodes)}</div><div><div class="tag"><span>How it's built</span><span>${name}</span></div><h3>${name}, under the hood</h3>
     <ul>${b.points.map(([h, t]) => `<li><b>${h}</b>${t}</li>`).join("")}</ul><button class="flipBtn" data-flip>Back to the demo</button></div>`;
   const flip = document.createElement("div"); flip.className = "flip"; flip.append(front, back); card.append(flip);
-  (front.querySelector(".links") || front.firstElementChild).insertAdjacentHTML("beforeend", `<button class="flipBtn" data-flip>How it's built</button>`);
+  if (!front.querySelector(".links")) front.firstElementChild.insertAdjacentHTML("beforeend", '<div class="links"></div>');
+  front.querySelector(".links").insertAdjacentHTML("beforeend", `<button class="flipBtn" data-flip>How it's built</button>`);
   card.addEventListener("click", (e) => { if (!e.target.closest("[data-flip]")) return;
     const on = card.classList.toggle("flipped"); front.setAttribute("aria-hidden", on); back.setAttribute("aria-hidden", !on);
     front.inert = on; back.inert = !on; (on ? back : front).querySelector("[data-flip]").focus({ preventScroll: true }); });
