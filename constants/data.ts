@@ -36,6 +36,16 @@ export interface Project {
 
 export const projects: Project[] = [
   {
+    title: "pg-doctor", kind: "AI agent and MCP server", featured: true, repoUrl: "https://github.com/Afkayy-arc/pg-doctor",
+    summary: "Lets AI assistants find and fix security and performance problems in Postgres and Supabase, without being able to change data. An agent tests every fix in a sandbox first and solved 28 of 36 held-out benchmark runs with a local model.",
+    tags: ["Python", "MCP", "AI agents", "RAG", "pgvector", "Ollama"],
+  },
+  {
+    title: "GPT from scratch", kind: "Language model", featured: true, repoUrl: "https://github.com/Afkayy-arc/gpt-from-scratch",
+    summary: "A 12.3M-parameter GPT where every part is hand-written: tokenizer, transformer, training loop, and a JavaScript engine that runs it in the browser.",
+    tags: ["PyTorch", "Transformers", "JavaScript"],
+  },
+  {
     title: "Talkvane", kind: "AI receptionist", app: "talkvane", featured: true, image: "/projects/talkvane.webp", liveUrl: "https://talkvane.vercel.app",
     summary: "An AI receptionist that answers calls from the owner’s documents, books on the calendar and texts a confirmation.",
     tags: ["Next.js", "Python", "Pipecat", "Twilio", "Deepgram", "Groq", "Supabase", "Stripe"],
