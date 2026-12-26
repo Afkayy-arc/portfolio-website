@@ -41,8 +41,9 @@ export const projects: Project[] = [
     tags: ["Python", "MCP", "AI agents", "RAG", "pgvector", "Ollama"],
   },
   {
-    title: "GPT from scratch", kind: "Language model", featured: true, repoUrl: "https://github.com/Afkayy-arc/gpt-from-scratch",
-    summary: "A 12.3M-parameter GPT where every part is hand-written: tokenizer, transformer, training loop, and a JavaScript engine that runs it in the browser.",
+    title: "GPT from scratch", kind: "Language model", featured: true, image: "/projects/gpt-from-scratch.webp",
+    liveUrl: "https://afkayy-arc.github.io/gpt-from-scratch/", repoUrl: "https://github.com/Afkayy-arc/gpt-from-scratch",
+    summary: "A 12.3M-parameter GPT where every part is hand-written: tokenizer, transformer, training loop, and a JavaScript engine that runs it in your browser. Try it: it writes short stories.",
     tags: ["PyTorch", "Transformers", "JavaScript"],
   },
   {
